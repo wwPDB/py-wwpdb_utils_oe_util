@@ -22,9 +22,10 @@ __version__ = "V0.01"
 import sys
 import traceback
 import unittest
-from typing import List
+from typing import TYPE_CHECKING, List
 
-from wwpdb.utils.oe_util.build.OeBuildMol import OeBuildMol
+if TYPE_CHECKING:
+    from wwpdb.utils.oe_util.build.OeBuildMol import OeBuildMol
 from wwpdb.utils.oe_util.build.OeChemCompIoUtils import OeChemCompIoUtils
 from wwpdb.utils.oe_util.oedepict.OeDepict import MolTitleTuple, OeDepict
 

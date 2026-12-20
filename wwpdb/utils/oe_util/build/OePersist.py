@@ -23,7 +23,7 @@ import shelve  # noqa: S403
 import shutil
 import sys
 import traceback
-from typing import Any, Dict, List, Literal, Optional, TextIO, Union
+from typing import Any, Dict, List, Literal, Optional, TextIO, Union, cast
 
 from mmcif_utils.persist.LockFile import LockFile
 
@@ -309,7 +309,7 @@ class OePersist:
         """Recover the index of molecules in the persistent store."""
         try:
             db = shelve.open(dbFileName, flag="r", protocol=pickle.HIGHEST_PROTOCOL)  # noqa: S301
-            self.__moleculeNameList = db["__index__"]
+            self.__moleculeNameList = cast("List[str]", db["__index__"])
             db.close()
             self.__isExpired = False
             return self.__moleculeNameList
